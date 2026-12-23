@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3448d7">
+  <meta name="description" content="A personal 2027 Christmas and New Year digital greeting experience.">
+  <title>2027 · Digital Greeting Experience</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+
+  <div class="cursor-2027" id="cursor2027" aria-hidden="true"><span>2027</span></div>
+  <div class="touch-flash" id="touchFlash" aria-hidden="true">2027</div>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Play background music" hidden>
+    <span class="music-icon" aria-hidden="true">♫</span>
+    <span class="music-label">MUSIC OFF</span>
+  </button>
+  <audio id="backgroundMusic" preload="metadata" loop playsinline>
+    <source src="./assets/music/2027-greeting-piano.mp3" type="audio/mpeg">
+  </audio>
+
+  <main id="top">
+    <!-- CHAPTER 01 / OPENING -->
+    <section class="chapter hero is-visible" id="opening" aria-labelledby="openingHeading">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-touch-wave" id="heroTouchWave"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-orb orb-one"></div>
+        <div class="hero-orb orb-two"></div>
+        <div class="hero-orb orb-three"></div>
+        <div class="geo geo-bar bar-one"></div>
+        <div class="geo geo-bar bar-two"></div>
+        <div class="geo geo-bar bar-three"></div>
+        <div class="geo geo-square square-one"></div>
+        <div class="geo geo-square square-two"></div>
+        <div class="geo geo-square square-three"></div>
+        <div class="geo geo-diamond diamond-one"></div>
+        <div class="geo geo-diamond diamond-two"></div>
+        <div class="ticker ticker-top"><span>MERRY CHRISTMAS · HAPPY NEW YEAR · 2027 · </span><span>MERRY CHRISTMAS · HAPPY NEW YEAR · 2027 · </span></div>
+        <div class="ticker ticker-bottom"><span>MAKE A WISH · SHARE THE JOY · 2027 · </span><span>MAKE A WISH · SHARE THE JOY · 2027 · </span></div>
+      </div>
+
+      <div class="chapter-inner hero-inner">
+        <div class="hero-meta">
+          <span class="eyebrow"><i></i> 2027 DIGITAL GREETING EXPERIENCE</span>
+          <span class="edition">HOLIDAY EDITION <b>NO. 01</b></span>
+        </div>
+
+        <div class="hero-copy" id="openingHeading">
+          <div class="hero-kicker reveal-up">A LITTLE MAGIC IS WAITING</div>
+
+          <div class="type-row merry-row">
+            <span class="word word-main word-merry" data-split="MERRY" aria-label="MERRY"></span>
+            <span class="word word-ghost ghost-pink" aria-hidden="true">MERRY</span>
+            <span class="word word-outline outline-white" aria-hidden="true">MERRY</span>
+          </div>
+
+          <div class="type-row christmas-row">
+            <span class="word word-main word-christmas" data-split="CHRISTMAS" aria-label="CHRISTMAS"></span>
+            <span class="word word-ghost ghost-cyan" aria-hidden="true">CHRISTMAS</span>
+          </div>
+
+          <div class="type-bridge bridge-to-hny" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+
+          <div class="hny-block">
+            <div class="type-row happy-row">
+              <span class="word word-main word-happy" data-split="HAPPY" aria-label="HAPPY"></span>
+              <span class="word word-ghost ghost-paper" aria-hidden="true">HAPPY</span>
+            </div>
+            <div class="type-row newyear-row">
+              <span class="word word-main word-newyear" data-split="NEW YEAR" aria-label="NEW YEAR"></span>
+              <span class="word word-ghost ghost-pink" aria-hidden="true">NEW YEAR</span>
+              <span class="word word-outline outline-yellow" aria-hidden="true">NEW YEAR</span>
+            </div>
+          </div>
+
+          <div class="type-bridge bridge-to-year" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+
+          <div class="year-lockup" aria-label="2027">
+            <span class="year-label">THE YEAR OF NEW BEGINNINGS</span>
+            <div class="year-stack" id="yearStack">
+              <span class="year year-outline" aria-hidden="true">2027</span>
+              <span class="year year-shadow" aria-hidden="true">2027</span>
+              <span class="year year-main" aria-label="2027">
+                <span class="year-digit"><span class="digit-core"><span>2</span></span><span class="digit-fragment fragment-top" aria-hidden="true">2</span><span class="digit-fragment fragment-bottom" aria-hidden="true">2</span><span class="digit-fragment fragment-left" aria-hidden="true">2</span><span class="digit-fragment fragment-right" aria-hidden="true">2</span></span>
+                <span class="year-digit"><span class="digit-core"><span>0</span></span><span class="digit-fragment fragment-top" aria-hidden="true">0</span><span class="digit-fragment fragment-bottom" aria-hidden="true">0</span><span class="digit-fragment fragment-left" aria-hidden="true">0</span><span class="digit-fragment fragment-right" aria-hidden="true">0</span></span>
+                <span class="year-digit"><span class="digit-core"><span>2</span></span><span class="digit-fragment fragment-top" aria-hidden="true">2</span><span class="digit-fragment fragment-bottom" aria-hidden="true">2</span><span class="digit-fragment fragment-left" aria-hidden="true">2</span><span class="digit-fragment fragment-right" aria-hidden="true">2</span></span>
+                <span class="year-digit"><span class="digit-core"><span>7</span></span><span class="digit-fragment fragment-top" aria-hidden="true">7</span><span class="digit-fragment fragment-bottom" aria-hidden="true">7</span><span class="digit-fragment fragment-left" aria-hidden="true">7</span><span class="digit-fragment fragment-right" aria-hidden="true">7</span></span>
+              </span>
+              <span class="year-morph-field" aria-hidden="true">
+                <i class="morph-orbit orbit-one"></i>
+                <i class="morph-orbit orbit-two"></i>
+                <i class="morph-chip chip-one"></i><i class="morph-chip chip-two"></i>
+                <i class="morph-chip chip-three"></i><i class="morph-chip chip-four"></i>
+                <i class="morph-chip chip-five"></i><i class="morph-chip chip-six"></i>
+                <i class="morph-chip chip-seven"></i><i class="morph-chip chip-eight"></i>
+              </span>
+            </div>
+            <span class="year-side-note">CELEBRATE<br>EVERY MOMENT</span>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <span class="hero-note">TYPE IN MOTION / COLOR IN MOTION</span>
+          <a class="scroll-cue" href="#recipient">
+            <span>SCROLL TO OPEN</span>
+            <i></i>
+          </a>
+          <span class="hero-index">01 — 05</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02 / RECIPIENT -->
+    <section class="chapter recipient" id="recipient" aria-labelledby="recipientHeading">
+      <div class="recipient-bg" aria-hidden="true">
+        <div class="recipient-block block-a"></div>
+        <div class="recipient-block block-b"></div>
+        <div class="recipient-block block-c"></div>
+        <div class="recipient-ring"></div>
+        <div class="recipient-stamp">JUST<br>FOR<br>YOU</div>
+      </div>
+
+      <div class="chapter-inner recipient-inner">
+        <div class="section-meta">
+          <span>02 / THE RECIPIENT</span>
+          <span>MADE JUST FOR YOU</span>
+        </div>
+
+        <div class="recipient-composition">
+          <p class="recipient-pretitle reveal-up">A NOTE TO SOMEONE SPECIAL</p>
+          <h2 class="recipient-heading" id="recipientHeading">
+            <span class="recipient-to">致</span>
+            <span class="recipient-colon">：</span>
+          </h2>
+          <div class="recipient-name" id="recipientName" aria-label="亲爱的朋友">亲爱的朋友</div>
+          <div class="recipient-caption">
+            <span class="caption-line"></span>
+            <span>THIS LITTLE GREETING IS YOURS</span>
+            <span class="caption-line"></span>
+          </div>
+        </div>
+
+        <div class="section-bottom">
+          <span>YOUR NAME, YOUR MOMENT</span>
+          <span>02 — 05</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03 / WISHES -->
+    <section class="chapter wishes" id="wishes" aria-labelledby="wishesHeading">
+      <div class="wishes-bg" aria-hidden="true">
+        <div class="wish-disc disc-one"></div>
+        <div class="wish-disc disc-two"></div>
+        <div class="wish-cross cross-one">✳</div>
+        <div class="wish-cross cross-two">✳</div>
+        <div class="wish-outline-word">WISH</div>
+      </div>
+
+      <div class="chapter-inner wishes-inner">
+        <div class="section-meta">
+          <span>03 / THE WISHES</span>
+          <span>WORDS FROM THE HEART</span>
+        </div>
+
+        <div class="wishes-composition">
+          <p class="wishes-pretitle reveal-up">A NEW YEAR, A NEW CHAPTER</p>
+          <h2 class="wishes-heading" id="wishesHeading">
+            <span class="wish-line wish-line-one">愿所有美好</span>
+            <span class="wish-line wish-line-two">如期而至<span class="wish-period">。</span></span>
+          </h2>
+          <div class="wish-message-card">
+            <span class="message-mark">“</span>
+            <p id="messageText">愿新的一年，所有期待都有回应，所有努力都有收获。愿你眼里有光，心中有爱，所行皆坦途。</p>
+            <span class="message-mark message-mark-end">”</span>
+          </div>
+          <div class="wish-footnote">
+            <span>KEEP THE GOOD CLOSE</span>
+            <span class="wish-star">✳</span>
+            <span>LET THE NEW BEGIN</span>
+          </div>
+        </div>
+
+        <div class="section-bottom">
+          <span>WISH BIG. LIVE BRIGHT.</span>
+          <span>03 — 05</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04 / SIGNATURE -->
+    <section class="chapter signature" id="signature" aria-labelledby="signatureHeading">
+      <div class="signature-bg" aria-hidden="true">
+        <div class="signature-ribbon ribbon-one"></div>
+        <div class="signature-ribbon ribbon-two"></div>
+        <div class="signature-square"></div>
+        <div class="signature-dot dot-one"></div>
+        <div class="signature-dot dot-two"></div>
+      </div>
+
+      <div class="chapter-inner signature-inner">
+        <div class="section-meta">
+          <span>04 / THE SIGNATURE</span>
+          <span>SENT WITH LOVE</span>
+        </div>
+
+        <div class="signature-composition">
+          <p class="signature-pretitle reveal-up">AND BEFORE THE YEAR BEGINS...</p>
+          <h2 class="signature-heading" id="signatureHeading">
+            <span class="with">WITH</span>
+            <span class="love">LOVE<span class="comma">,</span></span>
+          </h2>
+          <div class="signature-rule"></div>
+          <div class="signature-name" id="signatureName" aria-label="你的朋友">你的朋友</div>
+          <div class="signature-year">2027 <span>✳</span></div>
+        </div>
+
+        <div class="section-bottom">
+          <span>A LITTLE NOTE, FROM ME TO YOU</span>
+          <span>04 — 05</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05 / FINALE -->
+    <section class="chapter finale" id="finale" aria-labelledby="finaleHeading">
+      <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+      <div class="finale-bg" aria-hidden="true">
+        <div class="finale-grid"></div>
+        <div class="finale-block finale-block-a"></div>
+        <div class="finale-block finale-block-b"></div>
+        <div class="finale-block finale-block-c"></div>
+        <div class="finale-block finale-block-d"></div>
+      </div>
+
+      <div class="chapter-inner finale-inner">
+        <div class="section-meta">
+          <span>05 / THE FINALE</span>
+          <span>THE NEXT CHAPTER STARTS NOW</span>
+        </div>
+
+        <div class="finale-composition">
+          <p class="finale-pretitle">READY FOR WHAT'S NEXT?</p>
+          <h2 id="finaleHeading" class="finale-heading">
+            <span class="finale-happy">HAPPY</span>
+            <span class="finale-new">NEW</span>
+            <span class="finale-yearword">YEAR<span>!</span></span>
+          </h2>
+
+          <div class="finale-year" aria-label="2027">
+            <span class="finale-year-shadow" aria-hidden="true">2027</span>
+            <span class="finale-year-main">2027</span>
+            <span class="finale-year-outline" aria-hidden="true">2027</span>
+          </div>
+
+          <div class="finale-tiles" aria-hidden="true">
+            <span class="tile tile-blue"></span>
+            <span class="tile tile-orange"></span>
+            <span class="tile tile-pink"></span>
+            <span class="tile tile-cyan"></span>
+            <span class="tile tile-yellow"></span>
+            <span class="tile tile-purple"></span>
+            <span class="tile tile-paper"></span>
+            <span class="tile tile-blue2"></span>
+          </div>
+
+          <p class="finale-tagline">A NEW YEAR. A NEW BEGINNING.</p>
+          <button class="confetti-button" id="confettiButton" type="button">TAP FOR CONFETTI <span>✳</span></button>
+        </div>
+
+        <div class="finale-bottom">
+          <span>THANK YOU FOR OPENING THIS LITTLE WORLD</span>
+          <a href="#opening" class="replay-link">REPLAY EXPERIENCE ↗</a>
+          <span>2027 / ENDLESS POSSIBILITIES</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# 本地私有工具，不进入公开仓库
+private-studio-LOCAL-ONLY/
+
+# 交接与内部文档，不随站点发布
+docs/
+START_HERE.md
+
+# 项目根目录下的原始音频素材（仅提交站点内已接入的 music 文件）
+/*.mp3

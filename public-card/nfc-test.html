@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 NFC Test Utility</title>
+<style>
+body{margin:0;background:#11131c;color:#f4efe7;font-family:system-ui,sans-serif}
+main{max-width:720px;margin:30px auto;padding:0 18px}
+h1{font-size:34px;letter-spacing:-.06em}
+p{line-height:1.65;color:#c2c6d1}
+.card{background:#202538;border:1px solid #41475d;border-radius:16px;padding:18px;margin:16px 0}
+input,textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:9px;border:1px solid #555d73;background:#0d111b;color:#fff;font:inherit}
+button{border:0;border-radius:30px;padding:13px 18px;margin:8px 8px 0 0;background:#f0cd58;color:#0a0a11;font-weight:800}
+.secondary{background:#343b52;color:#fff}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#8bcbd5;font-size:12px}
+a{color:#f0cd58}
+</style></head>
+<body><main>
+<p>2027 DIGITAL GREETING / NFC CHECK</p>
+<h1>NFC Read & Write Test</h1>
+<p>此页面用于 Android Chrome 的 Web NFC 测试。必须通过 HTTPS 打开，并由用户点击按钮后开始读写。iPhone Safari 不支持 Web NFC，请使用 NFC Tools 等 iOS NFC 应用。</p>
+<section class="card">
+<label for="tagUrl">要写入标签的公开贺卡网址</label>
+<input id="tagUrl" type="url">
+<button id="write">WRITE URL TO NFC TAG</button>
+<button class="secondary" id="read">READ NFC TAG</button>
+<pre id="result">Ready.</pre>
+</section>
+<section class="card">
+<strong>检查步骤</strong>
+<p>1. 确认标签可写、未锁定且支持 NDEF URI。<br>2. 写入前核对网址。<br>3. 写入后重新读取，确认 NDEF URI 完全一致。<br>4. 再用手机系统 NFC 扫描验证是否打开网页。</p>
+</section>
+<script>
+const $=id=>document.getElementById(id);
+const defaultUrl=new URL("./",location.href).href;
+$("tagUrl").value=defaultUrl;
+function show(message){$("result").textContent=message;}
+function supported(){
+  if(!("NDEFReader" in window)){show("当前浏览器不支持 Web NFC。请使用 Android Chrome，或 iPhone 使用 NFC Tools。");return false;}
+  if(!window.isSecureContext){show("Web NFC 需要 HTTPS 安全上下文。");return false;}
+  return true;
+}
+$("write").addEventListener("click",async()=>{
+  if(!supported())return;
+  const url=$("tagUrl").value.trim();
+  try{
+    const parsed=new URL(url);
+    if(parsed.protocol!=="https:")throw new Error("只允许写入 HTTPS URL。");
+    show("请将 NFC 标签靠近手机……");
+    const ndef=new NDEFReader();
+    await ndef.write({records:[{recordType:"url",data:parsed.href}]});
+    show("写入成功：\n"+parsed.href+"\n请移开标签，再点击 READ NFC TAG 复核。");
+  }catch(error){show("写入失败："+error.message);}
+});
+$("read").addEventListener("click",async()=>{
+  if(!supported())return;
+  try{
+    const ndef=new NDEFReader();
+    await ndef.scan();
+    show("扫描中，请将 NFC 标签靠近手机……");
+    ndef.onreading=event=>{
+      const records=[];
+      for(const record of event.message.records){
+        if(record.recordType==="url"){
+          const decoder=new TextDecoder(record.encoding||"utf-8");
+          records.push("URL: "+decoder.decode(record.data));
+        }else if(record.recordType==="text"){
+          const decoder=new TextDecoder(record.encoding||"utf-8");
+          records.push("TEXT: "+decoder.decode(record.data));
+        }else records.push("TYPE: "+record.recordType);
+      }
+      show("读取成功：\n"+records.join("\n"));
+    };
+    ndef.onreadingerror=()=>show("读取失败，请重新靠近标签。");
+  }catch(error){show("读取失败："+error.message);}
+});
+</script></main></body></html>
