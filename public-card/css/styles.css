@@ -330,7 +330,7 @@ button { font: inherit; }
 .word-happy { font-size: clamp(57px, 14vw, 108px); color: var(--orange); }
 .happy-row .word-ghost { color: var(--paper); transform: translate(-.035em,-.045em); }
 
-/* Continuous hand-off: Christmas letterforms disperse into the HNY headline. */
+/* Continuous hand-off: Christmas letterforms disperse halfway, then fly back into place while the HNY headline arrives. */
 .type-bridge {
   position: relative;
   width: min(72%, 360px);
@@ -391,10 +391,10 @@ button { font: inherit; }
   animation:
     letterArrive .86s cubic-bezier(.18,.9,.22,1) calc(var(--i, 0) * 42ms + var(--base-delay, 0ms)) forwards,
     letterWave 4.2s ease-in-out calc(2.1s + var(--i, 0) * 86ms) infinite,
-    christmasDisperse .92s cubic-bezier(.55,.05,.8,.35) calc(2.62s + var(--i, 0) * 24ms) forwards;
+    christmasRecompose 2.4s linear calc(2.62s + var(--i, 0) * 24ms) forwards;
 }
 .is-visible .christmas-row .word-ghost {
-  animation: christmasEchoOut .9s cubic-bezier(.55,.05,.8,.35) 2.58s forwards;
+  animation: christmasEchoReturn 2.4s linear 2.58s forwards;
 }
 .is-visible .happy-row {
   animation: happyFocus .9s cubic-bezier(.16,1,.3,1) 2.2s both;
@@ -410,20 +410,75 @@ button { font: inherit; }
 .is-visible .year-label {
   animation: yearLabelReveal .65s ease 3.55s both;
 }
-@keyframes christmasDisperse {
-  0% { opacity: 1; transform: translateY(0) rotate(0) scale(1); filter: blur(0); }
-  28% { opacity: 1; transform: translateY(-.08em) rotate(calc((var(--i) - 4) * 2deg)) scaleX(1.14); }
-  100% {
-    opacity: 0;
+@keyframes christmasRecompose {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0) scale(1);
+    filter: blur(0);
+    animation-timing-function: cubic-bezier(.2,.8,.2,1);
+  }
+  14% {
+    opacity: 1;
+    transform: translateY(-.08em) rotate(calc((var(--i) - 4) * 2deg)) scaleX(1.14);
+    filter: blur(0);
+    animation-timing-function: cubic-bezier(.55,.05,.8,.35);
+  }
+  38% {
+    opacity: .3;
     transform:
-      translate3d(calc((var(--i) - 4) * 18px), calc(-22px - (var(--i) % 3) * 10px), 0)
-      rotate(calc((var(--i) - 4) * 9deg)) scale(.55);
-    filter: blur(5px);
+      translate3d(calc((var(--i) - 4) * 13px), calc(-16px - (var(--i) % 3) * 7px), 0)
+      rotate(calc((var(--i) - 4) * 6.5deg)) scale(.7);
+    filter: blur(3px);
+    animation-timing-function: cubic-bezier(.16,1,.3,1);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, 5px, 0) rotate(0) scale(1.06);
+    filter: blur(0);
+    animation-timing-function: cubic-bezier(.3,0,.3,1);
+  }
+  76% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) rotate(0) scale(.985);
+    filter: blur(0);
+    animation-timing-function: cubic-bezier(.3,0,.3,1);
+  }
+  88% {
+    opacity: 1;
+    transform: translate3d(0, 1px, 0) rotate(0) scale(1.004);
+    filter: blur(0);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0) scale(1);
+    filter: blur(0);
   }
 }
-@keyframes christmasEchoOut {
-  0% { opacity: .85; transform: translate(.045em,.05em) scale(1); }
-  100% { opacity: 0; transform: translate(-.12em,-.18em) scale(1.12) skewX(-10deg); }
+@keyframes christmasEchoReturn {
+  0% {
+    opacity: .85;
+    transform: translate(.045em,.05em) scale(1);
+    filter: blur(0);
+    animation-timing-function: cubic-bezier(.55,.05,.8,.35);
+  }
+  38% {
+    opacity: 0;
+    transform: translate(-.12em,-.18em) scale(1.12) skewX(-10deg);
+    filter: blur(2px);
+    animation-timing-function: cubic-bezier(.16,1,.3,1);
+  }
+  64% {
+    opacity: .75;
+    transform: translate(.07em,.08em) scale(.97) skewX(0deg);
+    filter: blur(0);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(.045em,.05em) scale(1);
+    filter: blur(0);
+  }
 }
 @keyframes happyFocus {
   0% { transform: translateY(18px) scale(.92); }
@@ -1691,7 +1746,7 @@ body.has-fine-pointer button { cursor: none; }
     animation:
       letterArrive .82s cubic-bezier(.18,.9,.22,1) calc(var(--i, 0) * 34ms + var(--base-delay, 0ms)) forwards,
       letterWave 4.2s ease-in-out calc(var(--base-delay, 0ms) + 1.1s + var(--i, 0) * 34ms) infinite,
-      christmasDisperse .88s cubic-bezier(.55,.05,.8,.35) calc(2.62s + var(--i, 0) * 19ms) forwards;
+      christmasRecompose 2.3s linear calc(2.62s + var(--i, 0) * 19ms) forwards;
   }
 }
 
